@@ -1,0 +1,63 @@
+<% layout('/layouts/boilerplate') -%>
+
+    <body>
+        <h2>Edit Your Listing</h2>
+
+
+        <div class="row mt-3">
+            <div class="col col-8 offset-2">
+                <form method="post" action="/listings/<%=listing._id%>?_method=PUT" novalidate class="needs-validation"
+                    enctype="multipart/form-data">
+                    <div class="mb-3">
+
+                        <label for="title" class="form-control">Title</label>
+                        <input type="text" class="form-control" name="listing[title]" value="<%=listing.title%>"
+                            required>
+
+
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-control">Description</label>
+                        <textarea type="text" class="form-control" name="listing[description]" class="form-control"
+                            required><%=listing.description%></textarea>
+
+                    </div>
+                    <div>
+                        <p>original listing image</p>
+                        <img src="<%=originalImageUrl%>" alt="previous image"></div>
+                    <div class="mb-3">
+                        <label for="iamge" class="form-control">Image</label>
+                        <!-- <input type="text" name="listing[image]" placeholder="enter URL/Link"> -->
+                        <!-- <input type="text" class="form-control" name="image"
+                            value="<%=listing.image.url%>" required> -->
+                        <input type="file" id="image" name="image" class="form-control">
+
+                    </div>
+                    <div class="row">
+
+                        <div class="mb-3 col-md-4">
+                            <label for="price" class="form-control">Price</label>
+                            <input type="number" class="form-control" name="listing[price]" value="<%=listing.price%>"
+                                required>
+                        </div>
+                        <div class="mb-3 col-md-8">
+                            <label for="country" class="form-control">Country</label>
+                            <input type="text" class="form-control" name="listing[country]" value="<%=listing.country%>"
+                                required>
+                        </div>
+
+                    </div>
+                    <div class="mb-3">
+                        <label for="location" class="form-control">Location</label>
+                        <input type="text" class="form-control" name="listing[location]" value="<%=listing.location%>"
+                            required>
+                    </div>
+
+                    <button type="submit" class="btn btn-dark mt-3">Edit</button>
+                </form>
+            </div>
+        </div>
+
+
+    </body>
